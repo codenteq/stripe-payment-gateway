@@ -16,6 +16,8 @@ class StripeServiceProvider extends ServiceProvider
         $this->loadTranslationsFrom(__DIR__.'/../Resources/lang', 'stripe');
 
         $this->loadViewsFrom(__DIR__.'/../Resources/views', 'stripe');
+
+        $this->publishes([__DIR__.'/../Resources/assets' => public_path('vendor/stripe')], 'stripe-assets');
     }
 
     /**
