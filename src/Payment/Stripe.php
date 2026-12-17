@@ -20,12 +20,36 @@ class Stripe extends Payment
     }
 
     /**
+     * Check if payment method is available.
+     */
+    public function isAvailable(): bool
+    {
+        return parent::isAvailable() && $this->hasValidCredentials();
+    }
+
+    /**
+     * Get Stripe secret API key.
+     */
+    public function getApiKey(): ?string
+    {
+        return $this->getConfigData('stripe_api_key');
+    }
+
+    /**
+     * Validate Stripe credentials.
+     */
+    public function hasValidCredentials(): bool
+    {
+        return ! empty($this->getApiKey());
+    }
+
+    /**
      * Returns payment method image.
      */
     public function getImage(): string
     {
         $url = $this->getConfigData('image');
 
-        return $url ? Storage::url($url) : bagisto_asset('images/money-transfer.png', 'shop');
+        return $url ? Storage::url($url) : asset('vendor/stripe/images/stripe.svg');
     }
 }
